@@ -11,9 +11,12 @@
 
   <%= stylesheet_link_tag "mission_control/jobs/bulma.min" %>
   <%= stylesheet_link_tag "mission_control/jobs/application", "mission_control/jobs/forms", "mission_control/jobs/jobs", "data-turbo-track": "reload" %>
+  <%= render "layouts/mission_control/jobs/departure_board/head" if departure_board_theme? %>
   <%= javascript_importmap_tags "application", importmap: MissionControl::Jobs.importmap  %>
 </head>
-<body>
+<%= tag.body class: ("mc" if departure_board_theme?) do %>
+
+<%= render "layouts/mission_control/jobs/departure_board/masthead" if departure_board_theme? %>
 
 <section class="section">
   <div class="container">
@@ -24,5 +27,5 @@
   </div>
 </section>
 
-</body>
+<% end %>
 </html>

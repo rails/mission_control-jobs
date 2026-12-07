@@ -1,0 +1,20 @@
+<%# Apply the saved or OS theme before first paint; theme_controller.js handles the toggle %>
+<%= javascript_tag nonce: true do %>
+  (function () {
+    var theme = null
+    try { theme = localStorage.getItem("mission_control_jobs.theme") } catch (e) {}
+    document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  })()
+<% end %>
+
+<%# Declared here rather than in theme.css so asset_path fingerprints the font under both Sprockets and Propshaft %>
+<%= preload_link_tag "mission_control/jobs/DepartureMono-Regular.woff2" %>
+<%= tag.style nonce: content_security_policy_nonce do %>
+  @font-face {
+    font-family: "Departure Mono";
+    src: url("<%= asset_path "mission_control/jobs/DepartureMono-Regular.woff2" %>") format("woff2");
+    font-display: swap;
+  }
+<% end %>
+
+<%= stylesheet_link_tag "mission_control/jobs/theme", "data-turbo-track": "reload" %>

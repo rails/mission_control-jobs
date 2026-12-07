@@ -1,0 +1,606 @@
+/*
+ * Departure-board theme, in a dark and a light variant.
+ *
+ * Layered on top of Bulma: palette and type are set through Bulma's own custom properties,
+ * and the rest restyles Bulma components in place, so views keep their markup and classes.
+ * Everything is scoped to `.mc`, the class the layout puts on <body>.
+ *
+ * Type is Departure Mono (SIL OFL 1.1, see fonts/mission_control/jobs/DepartureMono-OFL.txt),
+ * declared in the layout. It is a pixel font drawn on an 11px grid, so sizes stay at 11px or
+ * 22px and tracking is in whole pixels; anything else renders blurry.
+ *
+ * The layout sets <html data-theme="light|dark"> from the saved choice or the OS preference.
+ * Board colours use light-dark(), so one set of rules serves both; without the attribute
+ * they follow the OS through `color-scheme: light dark`.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --mc-page:      light-dark(#f3eee2, #0a0e16);
+  --mc-board:     light-dark(#fffcf4, #0f141f);
+  --mc-cell:      light-dark(#ebe4d2, #161d2b);
+  --mc-cell-edge: light-dark(#ddd4bf, #1d2638);
+  --mc-rule:      light-dark(#c9bea4, #283247);
+  --mc-text:      light-dark(#1b2130, #ece6d6);
+  --mc-muted:     light-dark(#6c6655, #8b93a7);
+  --mc-amber:     light-dark(#a86a00, #e9b54a);
+  --mc-red:       light-dark(#c42b50, #ea4a6e);
+  --mc-mint:      light-dark(#0b7f5a, #5fe0b4);
+  --mc-sky:       light-dark(#1d64a3, #6fb3e8);
+  --mc-on-accent: light-dark(#fffcf4, #0a0e16);
+  --mc-hard:      light-dark(#1b2130, #000);
+  --mc-dot:       light-dark(rgb(27 33 48 / 7%), rgb(255 255 255 / 3.5%));
+  --mc-title-shadow: light-dark(#d8ccae, #000);
+  --mc-shadow: 4px 4px 0 var(--mc-hard);
+  --mc-font: "Departure Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bulma-radius: 0;
+  --bulma-radius-small: 0;
+  --bulma-radius-large: 0;
+  --bulma-radius-rounded: 0;
+  --bulma-family-primary: var(--mc-font);
+  --bulma-family-secondary: var(--mc-font);
+  --bulma-family-code: var(--mc-font);
+  --bulma-size-small: 11px;
+  --bulma-size-normal: 11px;
+  --bulma-size-medium: 22px;
+  --bulma-size-large: 22px;
+
+  background-color: var(--mc-page);
+}
+
+html[data-theme=light] { color-scheme: light; }
+html[data-theme=dark]  { color-scheme: dark; }
+
+/* Bulma's schemes, retuned to the board palette */
+html[data-theme=dark] {
+  --bulma-scheme-h: 222;
+  --bulma-scheme-s: 34%;
+  --bulma-scheme-main-l: 6%;
+  --bulma-scheme-main-bis-l: 9%;
+  --bulma-scheme-main-ter-l: 11%;
+  --bulma-background-l: 11%;
+  --bulma-border-weak-l: 16%;
+  --bulma-border-l: 22%;
+  --bulma-text-h: 42;
+  --bulma-text-s: 30%;
+  --bulma-text-l: 87%;
+  --bulma-text-weak-l: 62%;
+  --bulma-text-strong-l: 92%;
+
+  --bulma-primary-h: 40;  --bulma-primary-s: 78%; --bulma-primary-l: 60%;
+  --bulma-link-h: 40;     --bulma-link-s: 78%;    --bulma-link-l: 60%;
+  --bulma-info-h: 206;    --bulma-info-s: 70%;    --bulma-info-l: 67%;
+  --bulma-success-h: 159; --bulma-success-s: 66%; --bulma-success-l: 63%;
+  --bulma-warning-h: 40;  --bulma-warning-s: 78%; --bulma-warning-l: 60%;
+  --bulma-danger-h: 346;  --bulma-danger-s: 79%;  --bulma-danger-l: 60%;
+}
+
+html[data-theme=light] {
+  --bulma-scheme-h: 43;
+  --bulma-scheme-s: 45%;
+  --bulma-scheme-main-l: 98%;
+  --bulma-scheme-main-bis-l: 95%;
+  --bulma-scheme-main-ter-l: 92%;
+  --bulma-background-l: 90%;
+  --bulma-border-weak-l: 85%;
+  --bulma-border-l: 72%;
+  --bulma-text-h: 222;
+  --bulma-text-s: 28%;
+  --bulma-text-l: 15%;
+  --bulma-text-weak-l: 38%;
+  --bulma-text-strong-l: 10%;
+
+  --bulma-primary-h: 38;  --bulma-primary-s: 100%; --bulma-primary-l: 33%;
+  --bulma-link-h: 38;     --bulma-link-s: 100%;    --bulma-link-l: 33%;
+  --bulma-info-h: 208;    --bulma-info-s: 70%;     --bulma-info-l: 38%;
+  --bulma-success-h: 161; --bulma-success-s: 84%;  --bulma-success-l: 27%;
+  --bulma-warning-h: 38;  --bulma-warning-s: 100%; --bulma-warning-l: 33%;
+  --bulma-danger-h: 345;  --bulma-danger-s: 64%;   --bulma-danger-l: 47%;
+}
+
+.mc {
+  min-height: 100vh;
+  color: var(--mc-text);
+  font-family: var(--mc-font);
+  font-size: 11px;
+  line-height: 2;
+  background:
+    radial-gradient(circle at 1px 1px, var(--mc-dot) 1px, transparent 0) 0 0 / 6px 6px,
+    var(--mc-page);
+}
+
+.mc .section {
+  padding-top: 0;
+}
+
+.mc ::selection {
+  background: var(--mc-amber);
+  color: var(--mc-on-accent);
+}
+
+/* Board lettering: wide-tracked uppercase. Kept off buttons and body copy. */
+.mc .mc-brand,
+.mc .tabs li a,
+.mc .table th,
+.mc .tag,
+.mc .label,
+.mc .subtitle,
+.mc .title {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Masthead */
+.mc-masthead {
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--mc-rule);
+  background: var(--mc-board);
+}
+
+.mc-masthead .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+}
+
+.mc-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-weight: 800;
+}
+
+.mc-brand__name {
+  color: var(--mc-text);
+  font-size: 22px;
+}
+
+.mc-brand__sub {
+  color: var(--mc-amber);
+  font-size: 11px;
+}
+
+.mc-brand__mark {
+  align-self: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--mc-red);
+  box-shadow: 0.9rem 0 0 var(--mc-amber), 1.8rem 0 0 var(--mc-mint);
+  margin-right: 1.9rem;
+}
+
+.mc-lamps {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mc-lamps i {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--mc-amber);
+  opacity: 0.45;
+}
+
+.mc-lamps i:last-child {
+  opacity: 1;
+  animation: mc-blink 1.6s steps(1) infinite;
+}
+
+/* Light/dark switch: two board cells, the current theme lit */
+.mc-masthead__end {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.mc-theme-toggle {
+  display: flex;
+  padding: 0;
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-cell);
+  box-shadow: 3px 3px 0 var(--mc-hard);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mc-theme-toggle span {
+  padding: 0.3em 0.7em;
+  color: var(--mc-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mc-theme-toggle:hover {
+  border-color: var(--mc-amber);
+}
+
+.mc-theme-toggle:focus-visible {
+  outline: 2px solid var(--mc-amber);
+  outline-offset: 2px;
+}
+
+.mc-theme-toggle:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+html[data-theme=light] .mc-theme-toggle__light,
+html[data-theme=dark] .mc-theme-toggle__dark {
+  background: var(--mc-amber);
+  color: var(--mc-on-accent);
+}
+
+@keyframes mc-blink {
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-lamps i:last-child { animation: none; }
+}
+
+/* App and server switcher */
+.mc .navbar,
+.mc .navbar-menu {
+  background: transparent;
+  box-shadow: none;
+}
+
+.mc .navbar-start > a {
+  align-self: center;
+  color: var(--mc-muted);
+}
+
+.mc .navbar-start > a::before {
+  content: "← ";
+}
+
+.mc .navbar-link,
+.mc .navbar-item {
+  color: var(--mc-text);
+}
+
+.mc .navbar-dropdown {
+  border: 2px solid var(--mc-rule);
+  border-top-width: 2px;
+  background: var(--mc-board);
+  box-shadow: var(--mc-shadow);
+}
+
+.mc .navbar-item.has-dropdown:hover .navbar-link,
+.mc .navbar-dropdown a.navbar-item:hover {
+  background: var(--mc-cell);
+  color: var(--mc-amber);
+}
+
+/* Section tabs: a row of board cells, the current one lit */
+.mc .tabs.is-boxed {
+  overflow: visible;
+}
+
+/* Bulma keeps the tab list at its full width (flex-shrink: 0); let it shrink so the tabs wrap */
+.mc .tabs.is-boxed ul {
+  flex-shrink: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 2px solid var(--mc-rule);
+}
+
+.mc .tabs.is-boxed li a {
+  margin-bottom: -2px;
+  padding: 0.55em 1em;
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-cell);
+  color: var(--mc-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mc .tabs.is-boxed li a:hover {
+  border-color: var(--mc-amber);
+  background: var(--mc-cell);
+  color: var(--mc-text);
+}
+
+.mc .tabs.is-boxed li.is-active a,
+.mc .tabs.is-boxed li.is-active a:hover {
+  border-color: var(--mc-amber);
+  background: var(--mc-amber);
+  color: var(--mc-on-accent);
+}
+
+/* Toggle tabs (server switcher, backtrace clean/full) */
+.mc .tabs.is-toggle li a {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-cell);
+  color: var(--mc-muted);
+}
+
+.mc .tabs.is-toggle li.is-active a {
+  border-color: var(--mc-amber);
+  background: var(--mc-amber);
+  color: var(--mc-on-accent);
+}
+
+/* Headings */
+.mc .title {
+  color: var(--mc-text);
+  font-size: 22px;
+  font-weight: 800;
+  text-shadow: 3px 3px 0 var(--mc-title-shadow);
+  word-break: break-word;
+}
+
+.mc .subtitle {
+  margin-top: 1.5rem;
+  color: var(--mc-amber);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mc .title + .subtitle {
+  margin-top: -0.75rem;
+}
+
+.mc .is-size-7 {
+  font-size: 11px !important;
+}
+
+/* Bulma hard-codes these helpers' font stack instead of reading --bulma-family-code */
+.mc .is-family-monospace,
+.mc .is-family-code {
+  font-family: var(--mc-font) !important;
+}
+
+.mc .has-text-grey {
+  color: var(--mc-muted) !important;
+}
+
+.mc a {
+  color: var(--mc-text);
+  text-decoration: underline;
+  text-decoration-color: var(--mc-rule);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.mc a:hover {
+  color: var(--mc-amber);
+  text-decoration-color: var(--mc-amber);
+}
+
+.mc .tabs a,
+.mc .navbar a,
+.mc a.button,
+.mc .pagination-previous,
+.mc .pagination-next {
+  text-decoration: none;
+}
+
+/* Tables: the board itself */
+.mc .table {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-board);
+  box-shadow: var(--mc-shadow);
+  color: var(--mc-text);
+}
+
+.mc .table thead {
+  background:
+    repeating-linear-gradient(90deg, var(--mc-cell) 0 1.1em, var(--mc-board) 1.1em 1.25em);
+}
+
+.mc .table thead th,
+.mc .table th {
+  border-color: var(--mc-rule);
+  color: var(--mc-amber);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mc .table thead th {
+  border-bottom-width: 2px;
+  padding-top: 0.9em;
+  padding-bottom: 0.9em;
+}
+
+.mc .table td,
+.mc .table tbody th {
+  border-color: var(--mc-cell-edge);
+  border-bottom-style: dashed;
+  vertical-align: middle;
+}
+
+.mc .table td.pr-0 {
+  padding-right: 0.75em !important;
+}
+
+/* Errors on the failed list read like the board's red status column */
+.mc .table.failed td:nth-child(2) > a {
+  color: var(--mc-red);
+  text-decoration-color: color-mix(in srgb, var(--mc-red) 35%, transparent);
+}
+
+.mc .table tbody tr:last-child td,
+.mc .table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.mc .table.is-hoverable tbody tr:not(.is-selected):hover {
+  background: var(--mc-cell);
+  box-shadow: inset 4px 0 0 var(--mc-amber);
+}
+
+/* Key/value tables on detail pages */
+.mc .table:not(.is-fullwidth) {
+  min-width: min(100%, 40rem);
+}
+
+.mc .table:not(.is-fullwidth) tbody th {
+  width: 12rem;
+  background: var(--mc-cell);
+  border-right: 2px solid var(--mc-rule);
+  white-space: nowrap;
+}
+
+/* Status tags: lettering on a dark cell, like the board's status column */
+.mc .tag {
+  height: auto;
+  padding: 0.3em 0.7em;
+  border: 2px solid currentColor;
+  background: var(--mc-cell) !important;
+  color: var(--mc-text);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.mc .tag.is-danger  { color: var(--mc-red); }
+.mc .tag.is-warning { color: var(--mc-amber); }
+.mc .tag.is-success { color: var(--mc-mint); }
+.mc .tag.is-info    { color: var(--mc-sky); }
+.mc .tag.is-primary { color: var(--mc-amber); }
+.mc .tag a          { color: inherit; text-decoration: none; }
+
+/* Buttons: chunky blocks with a hard shadow that press in */
+.mc .button {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-cell);
+  color: var(--mc-text);
+  box-shadow: 3px 3px 0 var(--mc-hard);
+  font-weight: 700;
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1);
+}
+
+.mc .button:hover {
+  border-color: var(--mc-text);
+  color: var(--mc-text);
+}
+
+.mc .button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.mc .button.is-danger  { border-color: var(--mc-red);   background: color-mix(in srgb, var(--mc-red) 12%, transparent);  color: var(--mc-red); }
+.mc .button.is-warning { border-color: var(--mc-amber); background: color-mix(in srgb, var(--mc-amber) 12%, transparent);  color: var(--mc-amber); }
+.mc .button.is-success { border-color: var(--mc-mint);  background: color-mix(in srgb, var(--mc-mint) 12%, transparent);  color: var(--mc-mint); }
+.mc .button.is-info    { border-color: var(--mc-sky);   background: color-mix(in srgb, var(--mc-sky) 12%, transparent); color: var(--mc-sky); }
+
+.mc .button.is-danger:hover  { background: var(--mc-red);   color: var(--mc-on-accent); }
+.mc .button.is-warning:hover { background: var(--mc-amber); color: var(--mc-on-accent); }
+.mc .button.is-success:hover { background: var(--mc-mint);  color: var(--mc-on-accent); }
+.mc .button.is-info:hover    { background: var(--mc-sky);   color: var(--mc-on-accent); }
+
+.mc .button[disabled],
+.mc .button[disabled]:hover {
+  border-color: var(--mc-rule);
+  background: var(--mc-cell);
+  color: var(--mc-muted);
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Pagination */
+.mc .pagination-previous,
+.mc .pagination-next {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-cell);
+  color: var(--mc-text);
+  box-shadow: 3px 3px 0 var(--mc-hard);
+}
+
+.mc .pagination-previous:hover,
+.mc .pagination-next:hover {
+  border-color: var(--mc-amber);
+  color: var(--mc-amber);
+}
+
+.mc .pagination-previous[disabled],
+.mc .pagination-next[disabled] {
+  background: transparent;
+  color: var(--mc-muted);
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+/* Filters */
+.mc .label {
+  color: var(--mc-amber);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mc .input,
+.mc .select select {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-board);
+  color: var(--mc-text);
+  box-shadow: none;
+}
+
+.mc .input::placeholder {
+  color: var(--mc-muted);
+}
+
+.mc .input:focus,
+.mc .select select:focus {
+  border-color: var(--mc-amber);
+  box-shadow: 3px 3px 0 var(--mc-hard);
+}
+
+.mc .select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--mc-amber);
+}
+
+/* Flash messages */
+.mc .message {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-board);
+  box-shadow: var(--mc-shadow);
+}
+
+.mc .message .message-body {
+  border: 0;
+  border-left: 6px solid var(--mc-amber);
+  color: var(--mc-text);
+  font-weight: 700;
+}
+
+.mc .message.is-success .message-body { border-left-color: var(--mc-mint); }
+.mc .message.is-danger .message-body  { border-left-color: var(--mc-red); }
+
+/* Backtraces and raw data */
+.mc pre {
+  border: 2px solid var(--mc-rule);
+  background: var(--mc-page);
+  color: var(--mc-text);
+  box-shadow: var(--mc-shadow);
+  font-size: 11px;
+}
+
+/* Batch progress */
+.mc .progress {
+  height: 0.9rem;
+  border: 2px solid var(--mc-rule);
+  background-color: var(--mc-cell);
+}
+
+/* Empty states, as a lit board line */
+.mc .mt-6.has-text-centered.is-size-3 {
+  padding: 2.5rem 1rem;
+  border: 2px solid var(--mc-rule);
+  background:
+    repeating-linear-gradient(90deg, var(--mc-cell) 0 1.6em, var(--mc-board) 1.6em 1.8em);
+  box-shadow: var(--mc-shadow);
+  color: var(--mc-mint) !important;
+  font-size: 22px !important;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
