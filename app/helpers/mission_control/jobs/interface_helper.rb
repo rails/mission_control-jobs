@@ -1,4 +1,8 @@
 module MissionControl::Jobs::InterfaceHelper
+  def departure_board_theme?
+    MissionControl::Jobs.theme == :departure_board
+  end
+
   def blank_status_notice(message)
     tag.div message, class: "mt-6 has-text-centered is-size-3 has-text-grey"
   end

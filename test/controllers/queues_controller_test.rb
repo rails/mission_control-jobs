@@ -41,4 +41,28 @@ class MissionControl::Jobs::QueuesControllerTest < ActionDispatch::IntegrationTe
 
     assert_select %(meta[name="turbo-prefetch"][content="false"])
   end
+
+  test "the departure board theme is off by default" do
+    get mission_control_jobs.application_queues_url(@application)
+
+    assert_select "body:not(.mc)"
+    assert_select "header.mc-masthead", 0
+    assert_select %(link[rel="stylesheet"][href*="mission_control/jobs/theme"]), 0
+    assert_select %(link[rel="preload"][href*="DepartureMono"]), 0
+    assert_no_match(/mission_control_jobs\.theme/, response.body)
+  end
+
+  test "the departure board theme is applied when configured" do
+    previous_theme, MissionControl::Jobs.theme = MissionControl::Jobs.theme, :departure_board
+
+    get mission_control_jobs.application_queues_url(@application)
+
+    assert_select "body.mc"
+    assert_select "header.mc-masthead button.mc-theme-toggle[data-controller=theme]"
+    assert_select %(link[rel="stylesheet"][href*="mission_control/jobs/theme"])
+    assert_select %(link[rel="preload"][as="font"][href*="DepartureMono-Regular"])
+    assert_match(/mission_control_jobs\.theme/, response.body)
+  ensure
+    MissionControl::Jobs.theme = previous_theme
+  end
 end

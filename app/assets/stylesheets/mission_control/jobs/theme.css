@@ -282,7 +282,10 @@ html[data-theme=dark] .mc-theme-toggle__dark {
   overflow: visible;
 }
 
+/* Bulma keeps the tab list at its full width (flex-shrink: 0); let it shrink so the tabs wrap */
 .mc .tabs.is-boxed ul {
+  flex-shrink: 1;
+  min-width: 0;
   flex-wrap: wrap;
   gap: 0.35rem;
   border-bottom: 2px solid var(--mc-rule);
