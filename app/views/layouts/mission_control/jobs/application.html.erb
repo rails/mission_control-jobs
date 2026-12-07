@@ -18,6 +18,16 @@
     })()
   <% end %>
 
+  <%# Declared here rather than in theme.css so asset_path fingerprints the font under both Sprockets and Propshaft %>
+  <%= preload_link_tag "mission_control/jobs/DepartureMono-Regular.woff2" %>
+  <%= tag.style nonce: content_security_policy_nonce do %>
+    @font-face {
+      font-family: "Departure Mono";
+      src: url("<%= asset_path "mission_control/jobs/DepartureMono-Regular.woff2" %>") format("woff2");
+      font-display: swap;
+    }
+  <% end %>
+
   <%= stylesheet_link_tag "mission_control/jobs/bulma.min" %>
   <%= stylesheet_link_tag "mission_control/jobs/application", "mission_control/jobs/forms", "mission_control/jobs/jobs", "mission_control/jobs/theme", "data-turbo-track": "reload" %>
   <%= javascript_importmap_tags "application", importmap: MissionControl::Jobs.importmap  %>

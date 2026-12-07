@@ -5,6 +5,10 @@
  * and the rest restyles Bulma components in place, so views keep their markup and classes.
  * Everything is scoped to `.mc`, the class the layout puts on <body>.
  *
+ * Type is Departure Mono (SIL OFL 1.1, see fonts/mission_control/jobs/DepartureMono-OFL.txt),
+ * declared in the layout. It is a pixel font drawn on an 11px grid, so sizes stay at 11px or
+ * 22px and tracking is in whole pixels; anything else renders blurry.
+ *
  * The layout sets <html data-theme="light|dark"> from the saved choice or the OS preference.
  * Board colours use light-dark(), so one set of rules serves both; without the attribute
  * they follow the OS through `color-scheme: light dark`.
@@ -29,7 +33,7 @@
   --mc-dot:       light-dark(rgb(27 33 48 / 7%), rgb(255 255 255 / 3.5%));
   --mc-title-shadow: light-dark(#d8ccae, #000);
   --mc-shadow: 4px 4px 0 var(--mc-hard);
-  --mc-font: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --mc-font: "Departure Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 
   --bulma-radius: 0;
   --bulma-radius-small: 0;
@@ -38,6 +42,10 @@
   --bulma-family-primary: var(--mc-font);
   --bulma-family-secondary: var(--mc-font);
   --bulma-family-code: var(--mc-font);
+  --bulma-size-small: 11px;
+  --bulma-size-normal: 11px;
+  --bulma-size-medium: 22px;
+  --bulma-size-large: 22px;
 
   background-color: var(--mc-page);
 }
@@ -96,7 +104,8 @@ html[data-theme=light] {
   min-height: 100vh;
   color: var(--mc-text);
   font-family: var(--mc-font);
-  font-size: 0.95rem;
+  font-size: 11px;
+  line-height: 2;
   background:
     radial-gradient(circle at 1px 1px, var(--mc-dot) 1px, transparent 0) 0 0 / 6px 6px,
     var(--mc-page);
@@ -119,7 +128,7 @@ html[data-theme=light] {
 .mc .label,
 .mc .subtitle,
 .mc .title {
-  letter-spacing: 0.12em;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
@@ -146,12 +155,12 @@ html[data-theme=light] {
 
 .mc-brand__name {
   color: var(--mc-text);
-  font-size: 1.15rem;
+  font-size: 22px;
 }
 
 .mc-brand__sub {
   color: var(--mc-amber);
-  font-size: 0.85rem;
+  font-size: 11px;
 }
 
 .mc-brand__mark {
@@ -200,9 +209,9 @@ html[data-theme=light] {
 .mc-theme-toggle span {
   padding: 0.3em 0.7em;
   color: var(--mc-muted);
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
@@ -285,7 +294,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
   border: 2px solid var(--mc-rule);
   background: var(--mc-cell);
   color: var(--mc-muted);
-  font-size: 0.78rem;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -318,7 +327,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
 /* Headings */
 .mc .title {
   color: var(--mc-text);
-  font-size: 1.5rem;
+  font-size: 22px;
   font-weight: 800;
   text-shadow: 3px 3px 0 var(--mc-title-shadow);
   word-break: break-word;
@@ -327,12 +336,22 @@ html[data-theme=dark] .mc-theme-toggle__dark {
 .mc .subtitle {
   margin-top: 1.5rem;
   color: var(--mc-amber);
-  font-size: 0.9rem;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .mc .title + .subtitle {
   margin-top: -0.75rem;
+}
+
+.mc .is-size-7 {
+  font-size: 11px !important;
+}
+
+/* Bulma hard-codes these helpers' font stack instead of reading --bulma-family-code */
+.mc .is-family-monospace,
+.mc .is-family-code {
+  font-family: var(--mc-font) !important;
 }
 
 .mc .has-text-grey {
@@ -377,7 +396,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
 .mc .table th {
   border-color: var(--mc-rule);
   color: var(--mc-amber);
-  font-size: 0.75rem;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -433,7 +452,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
   border: 2px solid currentColor;
   background: var(--mc-cell) !important;
   color: var(--mc-text);
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 800;
   vertical-align: middle;
 }
@@ -510,7 +529,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
 /* Filters */
 .mc .label {
   color: var(--mc-amber);
-  font-size: 0.7rem;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -559,7 +578,7 @@ html[data-theme=dark] .mc-theme-toggle__dark {
   background: var(--mc-page);
   color: var(--mc-text);
   box-shadow: var(--mc-shadow);
-  font-size: 0.8rem;
+  font-size: 11px;
 }
 
 /* Batch progress */
@@ -577,8 +596,8 @@ html[data-theme=dark] .mc-theme-toggle__dark {
     repeating-linear-gradient(90deg, var(--mc-cell) 0 1.6em, var(--mc-board) 1.6em 1.8em);
   box-shadow: var(--mc-shadow);
   color: var(--mc-mint) !important;
-  font-size: 1.4rem !important;
+  font-size: 22px !important;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
