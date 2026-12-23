@@ -36,6 +36,13 @@ class MissionControl::Jobs::QueuesControllerTest < ActionDispatch::IntegrationTe
     assert_includes response.body, "a" * 1000
   end
 
+  test "offer live poll by default" do
+    get mission_control_jobs.application_queues_url(@application)
+
+    assert_select "body[data-controller~='poll'][data-poll-interval-value='5000']"
+    assert_select "[data-poll-target=toggle] button", text: "Live poll"
+  end
+
   test "turbo prefetch is disabled" do
     get mission_control_jobs.application_queues_url(@application)
 

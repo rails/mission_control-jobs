@@ -24,6 +24,16 @@ class MissionControl::Jobs::JobsControllerTest < ActionDispatch::IntegrationTest
     assert_select "div.tag a", "queue_1"
   end
 
+  test "don't offer live poll in job pages" do
+    job = DummyJob.perform_later(42)
+
+    get mission_control_jobs.application_job_url(@application, job.job_id)
+    assert_response :ok
+
+    assert_select "body[data-controller~='poll']", count: 0
+    assert_select "[data-poll-target=toggle]", count: 0
+  end
+
   test "get jobs and job details when there are multiple instances of the same job due to automatic retries" do
     job = AutoRetryingJob.perform_later
 

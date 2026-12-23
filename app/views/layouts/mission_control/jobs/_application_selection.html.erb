@@ -7,6 +7,12 @@
     </div>
 
     <div class="navbar-end">
+      <% if live_poll_enabled? %>
+        <div class="navbar-item" data-poll-target="toggle">
+          <button type="button" class="button is-small is-rounded" aria-pressed="false" title="Refresh this page automatically" data-action="poll#toggle">Live poll</button>
+        </div>
+      <% end %>
+
       <%= render "layouts/mission_control/jobs/application_selection/servers", application: @application %>
       <%= render "layouts/mission_control/jobs/application_selection/applications" if selectable_applications.any? %>
     </div>

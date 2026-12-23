@@ -25,9 +25,18 @@ module MissionControl::Jobs::NavigationHelper
     end
   end
 
-  def navigation(title: nil, section: nil)
+  def navigation(title: nil, section: nil, disable_live_poll: false)
     @page_title = title
     @current_section = section
+    @live_poll_disabled = disable_live_poll
+  end
+
+  def live_poll_enabled?
+    !@live_poll_disabled
+  end
+
+  def live_poll_interval_in_milliseconds
+    (MissionControl::Jobs.live_poll_interval.to_f * 1000).round
   end
 
   def selected_application?(application)

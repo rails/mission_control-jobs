@@ -8,12 +8,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="turbo-cache-control" content="no-cache">
   <meta name="turbo-prefetch" content="false">
+  <meta name="turbo-refresh-method" content="morph">
+  <meta name="turbo-refresh-scroll" content="preserve">
 
   <%= stylesheet_link_tag "mission_control/jobs/bulma.min" %>
   <%= stylesheet_link_tag "mission_control/jobs/application", "mission_control/jobs/forms", "mission_control/jobs/jobs", "data-turbo-track": "reload" %>
   <%= javascript_importmap_tags "application", importmap: MissionControl::Jobs.importmap  %>
 </head>
-<body>
+<body<% if live_poll_enabled? %> data-controller="poll" data-poll-interval-value="<%= live_poll_interval_in_milliseconds %>" data-action="turbo:before-morph-element@document->poll#beforeMorphElement"<% end %>>
 
 <section class="section">
   <div class="container">

@@ -5,4 +5,8 @@ class MissionControl::Jobs::EngineTest < ActiveSupport::TestCase
     assert_equal 50, ActiveJob::Base.default_page_size
     assert_equal 50, ActiveJob.jobs.default_page_size
   end
+
+  test "offers live poll every 5 seconds by default" do
+    assert_equal 5, MissionControl::Jobs.live_poll_interval.to_i
+  end
 end
