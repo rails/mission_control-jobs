@@ -27,6 +27,8 @@ module MissionControl
     mattr_accessor :backtrace_cleaner
     mattr_accessor :back_to_main_app_path
 
+    mattr_accessor :live_poll_interval, default: 5.seconds
+
     mattr_accessor :importmap, default: Importmap::Map.new
 
     mattr_accessor :http_basic_auth_user

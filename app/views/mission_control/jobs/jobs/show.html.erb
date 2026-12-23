@@ -1,4 +1,4 @@
-<% navigation(title: "Job #{@job.job_id}", section: navigation_section_for_status(@job.status)) %>
+<% navigation(title: "Job #{@job.job_id}", section: navigation_section_for_status(@job.status), disable_live_poll: true) %>
 
 <%= render "mission_control/jobs/jobs/title", job: @job %>
 <%= render "mission_control/jobs/jobs/general_information", job: @job %>

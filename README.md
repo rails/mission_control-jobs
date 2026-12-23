@@ -133,6 +133,7 @@ Besides `base_controller_class`, you can also set the following for `MissionCont
 - `back_to_main_app_path`: an optional string path for the "Back to main app" link. Example: `'/admin'`. Defaults to the host app's `root_path` when available.
 - `backtrace_cleaner`: a backtrace cleaner used for optionally filtering backtraces on the Failed Jobs detail page. Defaults to `Rails::BacktraceCleaner.new`. See the [Advanced configuration](#advanced-configuration) section for how to configure/override this setting on a per application/server basis.
 - `filter_arguments`: an array of strings representing the job argument keys you want to filter out in the UI. This is useful for hiding sensitive user data. Currently, only root-level hash keys are supported.
+- `live_poll_interval`: how often, in seconds, a page refreshes itself when live poll is on—defaults to `5`.
 
 This library extends Active Job with a querying interface and the following setting:
 - `config.active_job.default_page_size`: the internal batch size that Active Job will use when sending queries to the underlying adapter and the batch size for the bulk operations defined above—defaults to `1000`.
@@ -239,6 +240,12 @@ As mentioned, the features available in Mission Control depend on the adapter yo
 ![Single job](docs/images/single-job.png)
 
 ![Single worker](docs/images/single-worker.png)
+
+### Live poll
+
+Click **Live poll** in the top bar and the page keeps itself up to date, refreshing every 5 seconds by default. Refreshing pauses while the tab is hidden, and job pages don't refresh themselves.
+
+Each refresh renders the page again, so live poll adds load to the job backend: raise `live_poll_interval` if your queues are big. Live poll needs Turbo 8 (`turbo-rails` 2.0 or later); without it, the button isn't shown.
 
 
 ## Console helpers, scripting and dealing with big sets of jobs
